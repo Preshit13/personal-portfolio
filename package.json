@@ -1,0 +1,39 @@
+{
+  "name": "personal-portfolio",
+  "version": "1.0.0",
+  "description": "Personal portfolio website showcasing professional experience, technical skills, and academic projects. Built with vanilla HTML5, CSS3, and ES6+ JavaScript.",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "test": "echo \"No tests specified\" && exit 0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Preshit13/personal-portfolio.git"
+  },
+  "keywords": [
+    "portfolio",
+    "personal-website",
+    "html5",
+    "css3",
+    "javascript",
+    "es6",
+    "responsive-design",
+    "web-development"
+  ],
+  "author": {
+    "name": "Preshit Pimple",
+    "email": "pimple.p@northeastern.edu",
+    "url": "https://github.com/Preshit13"
+  },
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/Preshit13/personal-portfolio/issues"
+  },
+  "homepage": "https://preshit13.github.io/personal-portfolio/",
+  "dependencies": {},
+  "devDependencies": {
+    "eslint": "^8.57.0",
+    "prettier": "^3.2.4"
+  }
+}
