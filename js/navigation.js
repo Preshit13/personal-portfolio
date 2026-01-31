@@ -13,7 +13,7 @@ export function initNavigation() {
   const navbar = document.getElementById("navbar");
 
   if (!navToggle || !navMenu || !navbar) {
-    console.error("Navigation elements not found");
+    console.warn("Navigation elements not found");
     return;
   }
 
@@ -25,6 +25,9 @@ export function initNavigation() {
 
   // Close menu when clicking outside
   setupOutsideClick(navMenu, navToggle);
+
+  // Initialize active section highlighting
+  highlightActiveSection();
 }
 
 /**
@@ -39,7 +42,7 @@ function setupMobileMenu(navToggle, navMenu) {
 
     // Update ARIA attributes for accessibility
     const isExpanded = navMenu.classList.contains("active");
-    navToggle.setAttribute("aria-expanded", isExpanded);
+    navToggle.setAttribute("aria-expanded", isExpanded.toString());
   });
 
   // Close menu when clicking on nav links
@@ -58,9 +61,9 @@ function setupMobileMenu(navToggle, navMenu) {
  * @param {HTMLElement} navbar - The navigation bar element
  */
 function setupNavbarScroll(navbar) {
-  let lastScroll = 0;
+  let ticking = false;
 
-  window.addEventListener("scroll", () => {
+  const updateNavbarShadow = () => {
     const currentScroll = window.pageYOffset;
 
     // Add shadow when scrolled
@@ -70,7 +73,14 @@ function setupNavbarScroll(navbar) {
       navbar.style.boxShadow = "0 2px 10px rgba(0, 0, 0, 0.1)";
     }
 
-    lastScroll = currentScroll;
+    ticking = false;
+  };
+
+  window.addEventListener("scroll", () => {
+    if (!ticking) {
+      window.requestAnimationFrame(updateNavbarShadow);
+      ticking = true;
+    }
   });
 }
 
@@ -103,7 +113,14 @@ export function highlightActiveSection() {
   const sections = document.querySelectorAll("section[id]");
   const navLinks = document.querySelectorAll(".nav-link");
 
-  window.addEventListener("scroll", () => {
+  if (!sections.length || !navLinks.length) {
+    console.warn("No sections or nav links found for highlighting");
+    return;
+  }
+
+  let ticking = false;
+
+  const updateActiveLink = () => {
     let current = "";
 
     sections.forEach((section) => {
@@ -121,5 +138,14 @@ export function highlightActiveSection() {
         link.classList.add("active");
       }
     });
+
+    ticking = false;
+  };
+
+  window.addEventListener("scroll", () => {
+    if (!ticking) {
+      window.requestAnimationFrame(updateActiveLink);
+      ticking = true;
+    }
   });
 }

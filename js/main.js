@@ -2,7 +2,6 @@
  * main.js - Main Entry Point
  * This is the main ES6 module that imports and initializes all other modules
  */
-
 import { initNavigation } from "./navigation.js";
 import { initCardFlip } from "./cardFlip.js";
 
@@ -50,17 +49,22 @@ function initSmoothScroll() {
 
         if (navMenu && navMenu.classList.contains("active")) {
           navMenu.classList.remove("active");
-          navToggle.classList.remove("active");
+          if (navToggle) {
+            navToggle.classList.remove("active");
+          }
         }
 
         // Scroll to target with offset for fixed navbar
-        const navbarHeight = document.querySelector(".navbar").offsetHeight;
-        const targetPosition = targetElement.offsetTop - navbarHeight;
+        const navbar = document.querySelector(".navbar");
+        if (navbar) {
+          const navbarHeight = navbar.offsetHeight;
+          const targetPosition = targetElement.offsetTop - navbarHeight;
 
-        window.scrollTo({
-          top: targetPosition,
-          behavior: "smooth",
-        });
+          window.scrollTo({
+            top: targetPosition,
+            behavior: "smooth",
+          });
+        }
       }
     });
   });
@@ -86,6 +90,7 @@ function initScrollReveal() {
 
   // Observe sections for reveal animations
   const sections = document.querySelectorAll(".about, .projects, .contact");
+
   sections.forEach((section) => {
     section.style.opacity = "0";
     section.style.transform = "translateY(30px)";
@@ -94,14 +99,17 @@ function initScrollReveal() {
   });
 
   // Add visible class styles
-  const style = document.createElement("style");
-  style.textContent = `
-        .visible {
-            opacity: 1 !important;
-            transform: translateY(0) !important;
-        }
+  if (!document.getElementById("scroll-reveal-styles")) {
+    const style = document.createElement("style");
+    style.id = "scroll-reveal-styles";
+    style.textContent = `
+      .visible {
+        opacity: 1 !important;
+        transform: translateY(0) !important;
+      }
     `;
-  document.head.appendChild(style);
+    document.head.appendChild(style);
+  }
 }
 
 /**
